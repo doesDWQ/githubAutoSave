@@ -1,0 +1,117 @@
+{
+  "name": "github-auto-save",
+  "displayName": "GitHub Auto Save",
+  "description": "Only in a designated directory: commit file changes and push to GitHub, consolidating commits into one on startup.",
+  "version": "0.1.0",
+  "publisher": "local-tools",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "SCM",
+    "Other"
+  ],
+  "keywords": [
+    "git",
+    "github",
+    "auto commit",
+    "auto push",
+    "auto save"
+  ],
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "githubAutoSave.setEnabledDirectory",
+        "category": "GitHub Auto Save",
+        "title": "设置启用目录"
+      },
+      {
+        "command": "githubAutoSave.disable",
+        "category": "GitHub Auto Save",
+        "title": "取消启用目录"
+      },
+      {
+        "command": "githubAutoSave.showStatus",
+        "category": "GitHub Auto Save",
+        "title": "查看状态"
+      },
+      {
+        "command": "githubAutoSave.syncNow",
+        "category": "GitHub Auto Save",
+        "title": "立即提交并推送"
+      },
+      {
+        "command": "githubAutoSave.consolidateToday",
+        "category": "GitHub Auto Save",
+        "title": "合并为单个提交"
+      }
+    ],
+    "configuration": {
+      "title": "GitHub Auto Save",
+      "properties": {
+        "githubAutoSave.enabledDirectory": {
+          "type": "string",
+          "default": "",
+          "scope": "window",
+          "description": "Absolute paths of the directories where the extension is active, separated by English semicolons (;). Empty means disabled. Use the 'GitHub Auto Save: 设置启用目录' command to add one."
+        },
+        "githubAutoSave.remote": {
+          "type": "string",
+          "default": "origin",
+          "scope": "window",
+          "description": "Git remote to push to."
+        },
+        "githubAutoSave.branch": {
+          "type": "string",
+          "default": "",
+          "scope": "window",
+          "description": "Branch to push to. Empty uses the current branch."
+        },
+        "githubAutoSave.debounceMs": {
+          "type": "number",
+          "default": 2000,
+          "minimum": 250,
+          "scope": "window",
+          "description": "Delay in milliseconds after a file change before committing and pushing."
+        },
+        "githubAutoSave.pollIntervalMs": {
+          "type": "number",
+          "default": 30000,
+          "minimum": 0,
+          "scope": "window",
+          "description": "Safety-net interval in milliseconds for checking changes missed by the file watcher. 0 disables polling."
+        },
+        "githubAutoSave.commitMessage": {
+          "type": "string",
+          "default": "chore(auto-save): {date}",
+          "scope": "window",
+          "description": "Commit message template. {date} is replaced with the local date (YYYY-MM-DD). A tracking trailer is appended automatically."
+        },
+        "githubAutoSave.consolidateOnStartup": {
+          "type": "boolean",
+          "default": true,
+          "scope": "window",
+          "description": "On startup, squash all commits since the last consolidation into one commit."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "test": "npm run compile && node --test out/test",
+    "vscode:prepublish": "npm run compile",
+    "package": "npm run compile && vsce package --allow-missing-repository --out github-auto-save.vsix"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.0",
+    "@types/vscode": "1.85.0",
+    "@vscode/vsce": "3.6.2",
+    "typescript": "^5.9.3"
+  }
+}
